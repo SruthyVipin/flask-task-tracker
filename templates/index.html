@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Daily Task Tracker</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f2f4f7;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 500px;
+            margin: 40px auto;
+            background: white;
+            padding: 25px 35px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 25px;
+        }
+
+        form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input[type="text"]:focus {
+            border-color: #007bff;
+        }
+
+        button {
+            padding: 10px 18px;
+            background: #007bff;
+            border: none;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: #0056cc;
+        }
+
+        .task {
+            padding: 12px 15px;
+            background: #fafafa;
+            border: 1px solid #e5e5e5;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .task-text {
+            font-size: 16px;
+        }
+
+        .completed {
+            text-decoration: line-through;
+            color: green;
+            font-weight: bold;
+        }
+
+        .task a {
+            margin-left: 12px;
+            text-decoration: none;
+            color: #007bff;
+            font-size: 14px;
+        }
+
+        .task a:hover {
+            text-decoration: underline;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 20px;
+            color: #777;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>📝 Daily Task Tracker</h1>
+
+        <!-- Form to add tasks -->
+        <form action="/add" method="POST">
+            <input type="text" name="title" placeholder="Enter your task..." required>
+            <button type="submit">Add</button>
+        </form>
+
+        <h3>Your Tasks:</h3>
+
+        {% if tasks %}
+            {% for task in tasks %}
+                <div class="task">
+                    <span class="task-text {{ 'completed' if task[2] == 1 else '' }}">
+                        {{ task[1] }}
+                    </span>
+
+                    <div>
+                        {% if task[2] == 0 %}
+                            <a href="/complete/{{ task[0] }}">✔ Complete</a>
+                        {% endif %}
+                        <a href="/delete/{{ task[0] }}">🗑 Delete</a>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty">No tasks added yet 😊</div>
+        {% endif %}
+
+    </div>
+</body>
+</html>
